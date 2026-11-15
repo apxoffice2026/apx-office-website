@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APX Office | Email Verification</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #071A17;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .card {
+      max-width: 420px;
+      padding: 40px 28px;
+    }
+    .logo {
+      color: #77E0C4;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 6px;
+    }
+    .subtitle {
+      letter-spacing: 5px;
+      font-size: 12px;
+    }
+    .check {
+      color: #77E0C4;
+      font-size: 64px;
+      margin-top: 45px;
+    }
+    h1 { font-size: 30px; }
+    p { color: #A8BBB5; line-height: 1.7; }
+    .button {
+      display: block;
+      margin-top: 30px;
+      padding: 17px;
+      background: #77E0C4;
+      color: #071A17;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">APX</div>
+    <div class="subtitle">OFFICE</div>
+    <div class="check">✓</div>
+    <h1>Email Confirmation</h1>
+    <p id="message">
+      Your email confirmation is being processed.
+    </p>
+    <a class="button" href="#" id="continue">
+      Return to APX Office
+    </a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const hash = new URLSearchParams(location.hash.slice(1));
+    const error = params.get("error_description")
+      || hash.get("error_description");
+
+    document.getElementById("message").textContent = error
+      ? "Verification could not be completed: " + error
+      : "If you opened this page from your confirmation email, return to APX Office and sign in.";
+
+    document.getElementById("continue").onclick = function (event) {
+      event.preventDefault();
+      alert("Open APX Office on your phone and sign in.");
+    };
+  </script>
+</body>
+</html>
